@@ -74,7 +74,7 @@ client ou un attaquant. Ce qu'ils appellent et ce qu'ils attendent : [docs/CONTR
 
 | Combat | Se lance tout seul quand |
 | --- | --- |
-| 13.1 · Les sept jalons de ta Lanterne | tu pousses sur `main` (donc à chaque pull request fusionnée) |
+| 13.1 · Les sept jalons de ta Lanterne | tu pousses sur `main` (chaque pull request fusionnée), dès que `main` contient ton `Dockerfile` |
 | 13.3 · La Nuit de la mise en prod, quatre incidents | tu pousses un tag `v1.x` (`v1.0.0` : la mise en prod) |
 
 ## Règles
