@@ -1,13 +1,24 @@
 # La correction de tes combats par le manoir (PROD READY · La Maison hantée de la prod).
 #
-# À chaque push sur une branche exercice/…, NOS tests cachés tournent sur ta Lanterne, puis le résultat est envoyé
-# au manoir. La première fois, mets le code de liaison (Mon compte → Ton dépôt GitHub) dans le secret MANOIR_CODE.
+# Tu n'as rien à lancer : chaque combat se corrige tout seul, et le résultat arrive dans le manoir.
+#   · push sur une branche exercice/…      → le combat de cette branche ;
+#   · pull request fusionnée dans main     → le combat de sa branche (contribuer, conflit…) ;
+#   · pull request exercice/description-pr → le combat 12.3, à chaque modification de la PR ;
+#   · tag v0.1.x poussé                    → le combat 01.5 (hotfix) ;
+#   · push sur main                        → les sept jalons du Toit (13.1) ;
+#   · tag v1.x poussé (mise en prod)       → la Nuit (13.3).
+# Pour relancer un combat sans rien changer : Actions → Manoir → Run workflow (champ exercice facultatif).
+# La première fois, mets le code de liaison (Mon compte → Ton dépôt GitHub) dans le secret MANOIR_CODE.
 # Ne modifie pas ce fichier : le manoir n'accepte que les résultats de son propre workflow (celui du dépôt formation-tests, sur main).
 name: Manoir
 
 on:
   push:
-    branches: ['exercice/**']
+    branches: ['exercice/**', main]
+    tags: ['v*']
+  pull_request:
+    # Pas « synchronize » : un push sur la branche lance déjà le combat.
+    types: [opened, edited, reopened, closed]
   workflow_dispatch:
     inputs:
       exercice:
@@ -20,8 +31,13 @@ permissions: {}
 
 jobs:
   correction:
-    # Le modèle lui-même n'est relié à aucun élève : la correction ne tourne que dans TA copie.
-    if: github.repository != 'woodenkoder/formation-projet'
+    # Le modèle lui-même n'est relié à aucun élève : la correction ne tourne que dans TA copie. Pull request : à la
+    # fusion, ou à chaque modification pour le combat de la description (12.3).
+    if: >-
+      github.repository != 'woodenkoder/formation-projet' && (
+        github.event_name != 'pull_request' ||
+        (github.event.action == 'closed' && github.event.pull_request.merged) ||
+        (github.event.action != 'closed' && github.head_ref == 'exercice/description-pr'))
     permissions:
       contents: read
       id-token: write
@@ -29,6 +45,12 @@ jobs:
       pull-requests: read
     uses: woodenkoder/formation-tests/.github/workflows/correction.yml@main
     with:
-      branche: ${{ inputs.exercice || github.ref_name }}
+      branche: >-
+        ${{ inputs.exercice
+          || (github.event_name == 'pull_request' && github.head_ref)
+          || (github.ref_type == 'tag' && (startsWith(github.ref_name, 'v0.') && 'hotfix' || 'nuit'))
+          || (github.ref_name == 'main' && 'jalons')
+          || github.ref_name }}
+      auto: ${{ github.event_name != 'workflow_dispatch' }}
     secrets:
       code: ${{ secrets.MANOIR_CODE }}
