@@ -5,7 +5,7 @@
 #   · pull request fusionnée dans main     → le combat de sa branche (contribuer, conflit…) ;
 #   · pull request exercice/description-pr → le combat 12.3, à chaque modification de la PR ;
 #   · tag v0.1.x poussé                    → le combat 01.5 (hotfix) ;
-#   · push sur main                        → les sept jalons du Toit (13.1) ;
+#   · push sur main                        → les sept jalons du Toit (13.1), dès que main a ton Dockerfile ;
 #   · tag v1.x poussé (mise en prod)       → la Nuit (13.3).
 # Pour relancer un combat sans rien changer : Actions → Manoir → Run workflow (champ exercice facultatif).
 # La première fois, mets le code de liaison (Mon compte → Ton dépôt GitHub) dans le secret MANOIR_CODE.
