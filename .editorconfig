@@ -1,0 +1,6 @@
+# Réglages communs à tous les éditeurs (IntelliJ, VS Code…). Sans eux, IntelliJ enregistre les fichiers .properties
+# en ISO-8859-1 : un accent (ton prénom dans application.properties) casse alors le build Maven, qui lit en UTF-8.
+root = true
+
+[*]
+charset = utf-8
