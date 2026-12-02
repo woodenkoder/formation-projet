@@ -72,10 +72,10 @@ Java 21 suffit (le wrapper Maven télécharge Maven) :
 Les deux derniers combats testent ta Lanterne entière, sur `main`, depuis son image Docker, comme le feraient un
 client ou un attaquant. Ce qu'ils appellent et ce qu'ils attendent : [docs/CONTRAT.md](docs/CONTRAT.md).
 
-| Code (Actions → Manoir → Run workflow, branche `main`) | Combat |
+| Combat | Se lance tout seul quand |
 | --- | --- |
-| `jalons` | 13.1 · Les sept jalons de ta Lanterne |
-| `nuit` | 13.3 · La Nuit de la mise en prod, quatre incidents |
+| 13.1 · Les sept jalons de ta Lanterne | tu pousses sur `main` (donc à chaque pull request fusionnée) |
+| 13.3 · La Nuit de la mise en prod, quatre incidents | tu pousses un tag `v1.x` (`v1.0.0` : la mise en prod) |
 
 ## Règles
 
