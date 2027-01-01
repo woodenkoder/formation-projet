@@ -19,6 +19,8 @@
 
   <properties>
     <java.version>21</java.version>
+    <!-- Testcontainers 1.21.4 au moins : les versions plus anciennes ne parlent plus à Docker 29. -->
+    <testcontainers.version>1.21.4</testcontainers.version>
   </properties>
 
   <dependencies>
