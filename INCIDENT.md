@@ -18,5 +18,7 @@ PR #87  fix
 **Ta mission :** la règle du ticket LAN-42, et une description que l'équipe relit sans poser de question.
 La consigne complète est dans le manoir (combat 12.3, « Une description de PR conforme au modèle de l'équipe »).
 
-Une fois ta pull request ouverte : onglet **Actions** → **Manoir** → **Run workflow**, branche
-`exercice/description-pr`. Le résumé du run te dit combien de points de vie il reste au monstre.
+Ta pull request part de `exercice/description-pr` et vise `depart/description-pr` : la consigne dit comment créer
+cette branche. Rien à lancer ensuite : le combat part tout seul à chaque push sur la branche, à chaque modification
+de la description de ta PR, et à sa fusion. Le résumé du run (onglet **Actions**, workflow **Manoir**) te dit
+combien de points de vie il reste au monstre.
